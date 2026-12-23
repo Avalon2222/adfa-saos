@@ -296,6 +296,27 @@ export function answer(turns: Turn[], pageLang: Lang, today: string): Answer {
     };
   }
   if (aboutBox) {
+    // Pertanyaan gabungan, misalnya "saus untuk nasi mandi, muat berapa di 20 feet?": jawab dua-duanya.
+    const forDish = dishWords.find(([, pattern]) => pattern.test(text))?.[0];
+    if (forDish) {
+      const picks = recommend({ dish: forDish, heat: wantedHeat(text), family: wantedFamily(text) }, 3);
+      const top = picks[0]!;
+      const kind = has(text, /40 ?hc/) ? "40hc" : has(text, /40 ?(ft|feet|gp|kaki)/) ? "40gp" : "20gp";
+      const fit = cartonsThatFit(top, kind);
+      const names = picks.map((product) => product.name[lang]).join(", ");
+      return {
+        text: t(
+          `Untuk ${dishes[forDish].id.toLowerCase()}, yang paling cocok: ${names}. Satu peti kemas ${kind.toUpperCase()} memuat kira-kira ${num(fit, "id")} karton ${top.name.id}.`,
+          `For ${dishes[forDish].en.toLowerCase()}, the best matches are: ${names}. One ${kind.toUpperCase()} container holds roughly ${num(fit, "en")} cartons of ${top.name.en}.`,
+        ),
+        cards: [
+          { kind: "products", skus: picks.map((product) => product.sku) },
+          { kind: "load", lines: [{ sku: top.sku, cartons: fit }] },
+        ],
+        chips: [mixExample(top, lang), t(`Stok ${top.sku}`, `Stock of ${top.sku}`)],
+        topic: "rekomendasi",
+      };
+    }
     return {
       text: t(
         "Sebutkan produk dan jumlah kartonnya, misalnya “300 karton T01 dan 200 karton sambal bawang”, nanti saya hitung volume, berat, dan peti kemas yang cocok. Bisa juga langsung lewat kalkulator muatan.",

@@ -110,7 +110,7 @@ Buka `http://localhost:3000`. Beberapa parameter berguna untuk demo:
 - `?kode=AS-T01-261204-B#lacak` langsung membuka hasil lacak kode tersebut. Kode batch memuat tanggal masak dan hanya bisa dilacak selama 150 hari, jadi pakai contoh kode yang selalu tampil di bawah kolom lacak bila kode ini sudah kedaluwarsa.
 
 ```bash
-npm test          # 49 tes untuk stok, muatan, lacak batch, penawaran, tanya jawab, dan konsistensi data
+npm test          # 50 tes untuk stok, muatan, lacak batch, penawaran, tanya jawab, dan konsistensi data
 npm run typecheck
 npm run build
 ```

@@ -92,6 +92,18 @@ test("rekomendasi sesuai hidangan dan bahasa", () => {
   assert.match(english.text, /^For shawarma/);
 });
 
+test("pertanyaan gabungan hidangan dan muatan dijawab dua-duanya", () => {
+  const both = ask("saus apa yang cocok buat nasi mandi, terus muat berapa karton di 20 feet?");
+  assert.equal(both.topic, "rekomendasi");
+  assert.deepEqual(both.cards.map((card) => card.kind), ["products", "load"]);
+  assert.match(both.text, /20GP/);
+  const load = both.cards[1]!;
+  assert.ok(load.kind === "load" && load.lines[0]!.cartons > 0);
+  const english = ask("which sauce for shawarma, and how many cartons fit a 40 feet container?", "en");
+  assert.match(english.text, /40GP/);
+  assert.equal(ask("muat berapa karton di 20 feet?").topic, "muatan-tanya");
+});
+
 test("permintaan lanjutan dari tombol saran tetap nyambung", () => {
   assert.deepEqual(ask("Yang lebih pedas").cards[0], { kind: "products", skus: ["S07", "S02", "S03"] });
   assert.equal(ask("Something hotter", "en").topic, "rekomendasi");
