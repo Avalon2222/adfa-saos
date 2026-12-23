@@ -111,17 +111,20 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       const pull = Math.max(-1, Math.min(1, (target - current) * 90));
       pointer.drift += (pull - pointer.drift) * (1 - Math.exp(-delta * 5));
       if (current !== before) paint(current);
+      const wasBusy = reel.busy;
       const drawn = render();
       if (drawn && !live) {
         live = true;
         setMode("live");
       }
 
-      // Kalau perangkat kewalahan, ketajaman diturunkan sedikit demi sedikit.
+      // Kalau perangkat terus-menerus kewalahan, ketajaman diturunkan sedikit demi sedikit.
+      // Frame saat foto baru diunggah tidak dihitung karena lambatnya hanya sesaat.
+      if (wasBusy || reel.busy) return;
       samples += 1;
-      slow += delta;
-      if (samples >= 45) {
-        if (slow / samples > 0.034 && ratio > 1) {
+      if (delta > 0.036) slow += 1;
+      if (samples >= 60) {
+        if (slow > 36 && ratio > 1) {
           ratio = Math.max(1, ratio - 0.25);
           fit();
         }

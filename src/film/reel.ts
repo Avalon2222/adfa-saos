@@ -134,7 +134,7 @@ const TALL = 1080 / 1920;
 const KEEP = 3;
 const RETRY_MS = 2500;
 
-type Slot = { photo: WebGLTexture | null; depth: WebGLTexture | null; ready: boolean; failedAt: number };
+type Slot = { photo: WebGLTexture | null; depth: WebGLTexture | null; ready: boolean; failedAt: number; pending: [Picture, Picture] | null };
 type Picture = ImageBitmap | HTMLImageElement | HTMLCanvasElement;
 
 async function fetchPicture(url: string): Promise<Picture> {
@@ -142,7 +142,13 @@ async function fetchPicture(url: string): Promise<Picture> {
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(String(response.status));
-      return await createImageBitmap(await response.blob());
+      const blob = await response.blob();
+      try {
+        // Tanpa konversi tambahan, supaya unggah ke GPU lewat jalur cepat.
+        return await createImageBitmap(blob, { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+      } catch {
+        return await createImageBitmap(blob);
+      }
     } catch {
       // Lanjut ke cara biasa di bawah.
     }
@@ -168,12 +174,15 @@ export class Reel {
   private height = 1;
   /** Foto terakhir yang berhasil digambar, dipakai selagi foto berikutnya masih dimuat. */
   private shown = -1;
+  /** True kalau frame terakhir dipakai mengunggah foto, jadi wajar kalau lebih lambat. */
+  busy = false;
   private onLost = (event: Event) => {
     event.preventDefault();
     this.lost = true;
   };
   private onRestored = () => {
     this.lost = false;
+    for (const slot of this.slots.values()) if (slot.pending) for (const picture of slot.pending) if ("close" in picture) picture.close();
     this.slots.clear();
     this.setup();
   };
@@ -245,7 +254,9 @@ export class Reel {
     const texture = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -261,19 +272,16 @@ export class Reel {
       if (!old.failedAt || performance.now() - old.failedAt < RETRY_MS) return;
       this.release(index);
     }
-    const slot: Slot = { photo: null, depth: null, ready: false, failedAt: 0 };
+    const slot: Slot = { photo: null, depth: null, ready: false, failedAt: 0, pending: null };
     this.slots.set(index, slot);
     const name = `/film/${shots[index]!.id}-${this.tall ? "tegak" : "lebar"}`;
     const tall = this.tall;
     Promise.all([fetchPicture(`${name}.webp`), fetchPicture(`${name}-d.webp`)])
       .then(([photo, depth]) => {
         const current = this.alive && !this.lost && this.slots.get(index) === slot && tall === this.tall;
-        if (current) {
-          slot.photo = this.texture(photo);
-          slot.depth = this.texture(depth);
-          slot.ready = true;
-        }
-        for (const picture of [photo, depth]) if ("close" in picture) picture.close();
+        // Foto yang sudah siap menunggu giliran diunggah di pump().
+        if (current) slot.pending = [photo, depth];
+        else for (const picture of [photo, depth]) if ("close" in picture) picture.close();
       })
       .catch(() => {
         slot.failedAt = performance.now();
@@ -285,7 +293,35 @@ export class Reel {
     if (!slot) return;
     if (slot.photo) this.gl.deleteTexture(slot.photo);
     if (slot.depth) this.gl.deleteTexture(slot.depth);
+    if (slot.pending) for (const picture of slot.pending) if ("close" in picture) picture.close();
+    slot.pending = null;
     this.slots.delete(index);
+  }
+
+  /**
+   * Unggah paling banyak satu foto per frame, dahulukan yang sedang dibutuhkan,
+   * supaya scroll tidak tersendat saat beberapa foto selesai dimuat bersamaan.
+   */
+  private pump(first: number, second: number): boolean {
+    let pick = -1;
+    let nearest = Infinity;
+    for (const [index, slot] of this.slots) {
+      if (!slot.pending) continue;
+      const distance = Math.min(Math.abs(index - first), Math.abs(index - second));
+      if (distance < nearest) {
+        nearest = distance;
+        pick = index;
+      }
+    }
+    if (pick < 0) return false;
+    const slot = this.slots.get(pick)!;
+    const [photo, depth] = slot.pending!;
+    slot.pending = null;
+    slot.photo = this.texture(photo);
+    slot.depth = this.texture(depth);
+    slot.ready = true;
+    for (const picture of [photo, depth]) if ("close" in picture) picture.close();
+    return true;
   }
 
   /** Muat foto di sekitar posisi sekarang dan lepas yang sudah jauh. */
@@ -370,6 +406,7 @@ export class Reel {
     const gl = this.gl;
     const frame = frameAt(p);
     this.manage(frame.mix > 0.5 ? frame.b : frame.a);
+    this.busy = this.pump(frame.a, frame.b);
     let { a, b, mix } = frame;
     const cut = frame.cut;
     if (!this.ready(a) && this.ready(b) && mix > 0) {
