@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { ports } from "../src/data/ports.ts";
 import { dishes, productBySku, productBySlug, products } from "../src/data/products.ts";
 import { captions, chapterNames } from "../src/data/story.ts";
-import { beat, cameraKeys, chapterAt, chapters, lightKeys, shipAt, SHIP_FROM, SHIP_TO, voyage } from "../src/film/timeline.ts";
+import { cameraAt, frameAt, shots, stillFor } from "../src/film/shots.ts";
+import { chapterAt, chapters, SAIL, voyage } from "../src/film/timeline.ts";
 
 test("katalog berisi 20 produk: 10 saus tomat dan 10 sambal", () => {
   assert.equal(products.length, 20);
@@ -65,26 +66,59 @@ test("keterangan adegan muncul berurutan, tidak saling menimpa, dan berada di ba
     assert.equal(chapters[chapterAt(middle)]!.id, caption.chapter, `${caption.id} babak`);
     assert.ok(caption.facts.length <= 3);
   }
-  // Layar merah saat pergantian adegan tidak boleh bertabrakan dengan keterangan.
-  for (const caption of captions) assert.ok(caption.band[2] <= 0.6815 || caption.band[1] >= 0.6995, `${caption.id} bertabrakan dengan peralihan`);
+  // Pintu peti kemas yang menutup lalu membuka tidak boleh tertutup keterangan.
+  const door = shots.find((shot) => shot.id === "pintu")!;
+  for (const caption of captions) assert.ok(caption.band[3] <= door.from - door.blend || caption.band[0] >= door.to, `${caption.id} bertabrakan dengan pintu peti kemas`);
+  for (const caption of captions) assert.ok(shots.some((shot) => shot.id === stillFor[caption.id]), `${caption.id} tidak punya foto diam`);
 });
 
-test("kunci kamera dan cahaya urut, dan hanya ada satu lompatan", () => {
-  cameraKeys.slice(1).forEach((key, index) => assert.ok(key.p > cameraKeys[index]!.p, `kamera ${key.p}`));
-  lightKeys.slice(1).forEach((key, index) => assert.ok(key.p > lightKeys[index]!.p, `cahaya ${key.p}`));
-  assert.equal(cameraKeys[0]!.p, 0);
-  assert.equal(cameraKeys.at(-1)!.p, 1);
-  assert.equal(cameraKeys.filter((key) => key.cut).length, 1);
-  for (const range of Object.values(beat)) {
-    if (typeof range === "number") continue;
-    assert.ok(range[0] < range[1] && range[0] >= 0 && range[1] <= 1);
+test("foto adegan menyambung dari 0 sampai 1 dan berada di babaknya", () => {
+  assert.equal(shots[0]!.from, 0);
+  assert.equal(shots.at(-1)!.to, 1);
+  assert.equal(new Set(shots.map((shot) => shot.id)).size, shots.length);
+  shots.forEach((shot, index) => {
+    assert.ok(shot.to > shot.from, `${shot.id} rentang`);
+    if (index > 0) assert.equal(shot.from, shots[index - 1]!.to, `${shot.id} tidak menyambung`);
+    // Perpindahan masuk dan keluar tidak boleh saling menimpa.
+    const next = shots[index + 1];
+    assert.ok(shot.blend + (next?.blend ?? 0) < shot.to - shot.from, `${shot.id} terlalu pendek untuk perpindahannya`);
+    assert.ok(Math.min(...shot.zoom) >= 1.03, `${shot.id} zoom terlalu kecil, tepi foto bisa terlihat`);
+    const middle = (shot.from + shot.to) / 2;
+    assert.equal(chapters[chapterAt(middle)]!.id, shot.chapter, `${shot.id} babak`);
+  });
+  for (const chapter of chapters) assert.ok(shots.some((shot) => shot.from === chapter.from), `babak ${chapter.id} tidak mulai di pergantian foto`);
+});
+
+test("di setiap posisi scroll ada foto yang terlihat, dan perpindahannya mulus", () => {
+  let last = frameAt(0);
+  assert.deepEqual({ a: last.a, b: last.b, mix: last.mix }, { a: 0, b: 0, mix: 0 });
+  for (let step = 1; step <= 5000; step += 1) {
+    const p = step / 5000;
+    const frame = frameAt(p);
+    assert.ok(frame.mix >= 0 && frame.mix <= 1);
+    assert.ok(frame.b === frame.a || frame.b === frame.a + 1, `lompat di ${p}`);
+    assert.ok(frame.a >= last.a && frame.a <= last.a + 1, `mundur atau melompati foto di ${p}`);
+    if (frame.a === last.a && frame.b === last.b) assert.ok(frame.mix >= last.mix - 1e-9 && frame.mix - last.mix < 0.06, `campuran melonjak di ${p}`);
+    const camera = cameraAt(frame.a, p);
+    assert.ok(camera.t >= 0 && camera.t <= 1 && camera.zoom >= 1.03);
+    last = frame;
   }
+  const end = frameAt(1);
+  assert.equal(end.a, shots.length - 1);
+  // Pintu menutup dengan foto pintu sebagai tujuan, lalu membuka dari foto pintu.
+  const door = shots.findIndex((shot) => shot.id === "pintu");
+  assert.equal(shots[door]!.enter, "tutup");
+  assert.equal(shots[door + 1]!.enter, "buka");
+  const shut = frameAt((shots[door]!.from + shots[door]!.to) / 2);
+  assert.deepEqual({ a: shut.a, b: shut.b, mix: shut.mix }, { a: door, b: door, mix: 0 });
 });
 
 test("kapal berangkat dari Priok dan tiba di Jeddah tanpa mundur", () => {
-  assert.equal(shipAt(beat.sail[0]), SHIP_FROM);
-  assert.equal(shipAt(beat.dock[0] + 0.012), SHIP_TO);
-  assert.equal(shipAt(1), SHIP_TO);
+  const sea = shots.find((shot) => shot.id === "kapal")!;
+  assert.ok(SAIL[0] >= sea.from && SAIL[1] <= sea.to);
+  assert.equal(voyage(SAIL[0]), 0);
+  assert.equal(voyage(SAIL[1]), 1);
+  assert.equal(voyage(1), 1);
   let last = -1;
   for (let p = 0.7; p <= 0.9; p += 0.004) {
     const value = voyage(p);

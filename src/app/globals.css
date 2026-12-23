@@ -885,7 +885,7 @@ button.chip:hover {
 .film {
   position: relative;
   height: 1100vh;
-  background: #f6ead4;
+  background: #1c120e;
 }
 
 .film__stage {
@@ -898,8 +898,7 @@ button.chip:hover {
 
 .film__poster,
 .film__canvas,
-.film__veil,
-.film__flash {
+.film__veil {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -907,12 +906,12 @@ button.chip:hover {
 }
 
 .film__poster {
-  background: url("/stills/pembuka-lebar.webp") center / cover no-repeat;
+  background: url("/film/kebun-lebar.webp") center / cover no-repeat;
 }
 
 @media (max-aspect-ratio: 4/5) {
   .film__poster {
-    background-image: url("/stills/pembuka-tegak.webp");
+    background-image: url("/film/kebun-tegak.webp");
   }
 }
 
@@ -1169,13 +1168,6 @@ button.chip:hover {
   color: var(--red);
 }
 
-.film__flash {
-  display: grid;
-  place-items: center;
-  background: #cf2419;
-  pointer-events: none;
-}
-
 .rail {
   position: absolute;
   right: clamp(12px, 2.2vw, 30px);
@@ -1260,20 +1252,26 @@ button.chip:hover {
 .film__hint {
   position: absolute;
   left: 50%;
-  bottom: calc(26px + var(--gap));
-  display: grid;
-  justify-items: center;
-  gap: 8px;
+  bottom: calc(22px + var(--gap));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 246, 230, 0.86);
   font: 600 11px var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
+  white-space: nowrap;
   transform: translateX(-50%);
+  backdrop-filter: blur(8px);
 }
 
 .film__hint span {
-  width: 22px;
-  height: 36px;
+  flex: none;
+  width: 18px;
+  height: 28px;
   border: 2px solid var(--ink);
   border-radius: 14px;
   position: relative;
@@ -1283,10 +1281,10 @@ button.chip:hover {
   content: "";
   position: absolute;
   left: 50%;
-  top: 6px;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
+  top: 5px;
+  width: 3px;
+  height: 6px;
+  margin-left: -1.5px;
   border-radius: 4px;
   background: var(--red);
   animation: wheel 1.6s infinite;
@@ -1300,7 +1298,7 @@ button.chip:hover {
 
   70%,
   100% {
-    transform: translateY(12px);
+    transform: translateY(9px);
     opacity: 0;
   }
 }
@@ -1332,7 +1330,6 @@ button.chip:hover {
 .film--flat .film__canvas,
 .film--flat .cap,
 .film--flat .route,
-.film--flat .film__flash,
 .film--flat .film__end,
 .film--flat .rail,
 .film--flat .film__skip,

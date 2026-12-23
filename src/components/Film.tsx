@@ -2,16 +2,15 @@
 
 import { useRef } from "react";
 import { captions, chapterNames } from "@/data/story";
+import { stillFor } from "@/film/shots";
 import { chapters } from "@/film/timeline";
 import { useFilm } from "@/film/useFilm";
 import { goTo } from "@/lib/bus";
 import { useLang } from "@/lib/i18n";
-import { Logo } from "./Brand";
 
-const stills: Record<string, string> = { kebun: "kebun", logistik: "logistik", pabrik: "pabrik", produk: "produk", kemas: "kemas", ekspor: "ekspor", jeddah: "jeddah", meja: "meja" };
 const stops = ["Tanjung Priok", "Selat Sunda", "Samudra Hindia", "Bab el-Mandeb", "Jeddah"];
 
-/** Adegan utama: satu dunia 3D yang bergerak mengikuti scroll, dari kebun sampai meja makan. */
+/** Adegan utama: rangkaian foto yang berganti dan bergerak mengikuti scroll, dari kebun sampai meja makan. */
 export function Film() {
   const { t, tx } = useLang();
   const root = useRef<HTMLElement>(null);
@@ -34,8 +33,8 @@ export function Film() {
           </h1>
           <p className="film__lede">
             {t(
-              "Ikuti satu botol ADFA Saos: dipetik, dimasak, dikemas, berlayar 8.500 km, lalu dituang di rumah makan Arab Saudi.",
-              "Follow one bottle of ADFA Saos: picked, cooked, packed, shipped 8,500 km, then poured at a restaurant in Saudi Arabia.",
+              "Ikuti satu botol ADFA Saos: dipetik, dimasak, dikemas, berlayar 8.500 km, lalu tersaji di rumah makan Arab Saudi.",
+              "Follow one bottle of ADFA Saos: picked, cooked, packed, shipped 8,500 km, then served at a restaurant in Saudi Arabia.",
             )}
           </p>
           <div className="film__cta">
@@ -94,10 +93,6 @@ export function Film() {
           </p>
         </aside>
 
-        <div className="film__flash" data-band="0.6815,0.6885,0.692,0.6995" aria-hidden="true">
-          <Logo size={64} tone="#fff4e2" leaf="#7fd17f" />
-        </div>
-
         <div className="film__end" data-band="0.972,0.988,2,2">
           <p className="eyebrow">{t("Perjalanan selesai", "Journey complete")}</p>
           <h2>{t("Dari kebun sampai suapan terakhir.", "From the field to the last bite.")}</h2>
@@ -137,7 +132,7 @@ export function Film() {
           {captions.map((caption) => (
             <li key={caption.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/stills/${stills[caption.id]}-lebar.webp`} alt="" width={1600} height={900} loading="lazy" decoding="async" />
+              <img src={`/film/${stillFor[caption.id]}-lebar.webp`} alt="" width={2240} height={1260} loading="lazy" decoding="async" />
               <div>
                 <p className="cap__kicker">{tx(caption.kicker)}</p>
                 <h2>{tx(caption.title)}</h2>

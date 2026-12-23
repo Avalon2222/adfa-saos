@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { chapterAt, voyage } from "./timeline";
-import type { World } from "./world";
+import type { Reel } from "./reel";
+import { chapterAt, clamp01, voyage } from "./timeline";
 
 export type FilmMode = "wait" | "live" | "flat";
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 function fade(p: number, band: number[]): number {
   const [a, b, c, d] = band as [number, number, number, number];
@@ -17,9 +15,12 @@ function fade(p: number, band: number[]): number {
   return 1;
 }
 
+/** Layar tegak memakai foto potret, selebihnya foto lanskap. */
+const isTall = () => window.innerWidth / window.innerHeight < 0.8;
+
 /**
- * Menghubungkan posisi scroll dengan dunia 3D. Posisi dihaluskan berdasarkan waktu,
- * jadi gerak kamera terasa sama di layar 60 Hz maupun 120 Hz.
+ * Menghubungkan posisi scroll dengan adegan foto. Posisi dihaluskan berdasarkan waktu,
+ * jadi geraknya terasa sama di layar 60 Hz maupun 120 Hz.
  */
 export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<HTMLCanvasElement | null>) {
   const [mode, setMode] = useState<FilmMode>("wait");
@@ -36,9 +37,10 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
     }
 
     let alive = true;
-    let world: World | null = null;
+    let reel: Reel | null = null;
     let frame = 0;
     let visible = true;
+    let live = false;
     let target = 0;
     let current = -1;
     let shownChapter = -1;
@@ -46,12 +48,9 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
     let clock = 0;
     let slow = 0;
     let samples = 0;
-    let steps = 0;
     const small = window.matchMedia("(max-width: 820px)").matches;
-    const cores = navigator.hardwareConcurrency || 4;
-    const lite = small || cores <= 4;
-    let ratio = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2);
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    let ratio = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.75);
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, drift: 0 };
     const bands = Array.from(host.querySelectorAll<HTMLElement>("[data-band]")).map((node) => ({ node, band: node.dataset.band!.split(",").map(Number), shown: -1 }));
     const day = host.querySelector<HTMLElement>("[data-sail-day]");
 
@@ -59,6 +58,15 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       const box = host.getBoundingClientRect();
       const room = box.height - window.innerHeight;
       target = room > 0 ? clamp01(-box.top / room) : 0;
+    };
+
+    const render = () => (reel ? reel.draw(current, clock, { x: pointer.x, y: pointer.y + pointer.drift * 0.9 }) : false);
+
+    const fit = () => {
+      if (!reel) return;
+      reel.setTall(isTall());
+      // Mengubah ukuran mengosongkan kanvas, jadi adegan langsung digambar lagi supaya tidak berkedip.
+      if (reel.size(view.clientWidth, view.clientHeight, ratio) && current >= 0) render();
     };
 
     const paint = (p: number) => {
@@ -88,7 +96,7 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       frame = requestAnimationFrame(tick);
       const delta = Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (!visible || !world) return;
+      if (!visible || !reel) return;
       clock += delta;
       measure();
       const before = current;
@@ -99,21 +107,23 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       }
       pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-delta * 4));
       pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-delta * 4));
+      // Selagi halaman digulung, adegan ikut terdorong sedikit lalu kembali tenang.
+      const pull = Math.max(-1, Math.min(1, (target - current) * 90));
+      pointer.drift += (pull - pointer.drift) * (1 - Math.exp(-delta * 5));
       if (current !== before) paint(current);
-      world.set(current, clock, pointer);
-      world.render();
+      const drawn = render();
+      if (drawn && !live) {
+        live = true;
+        setMode("live");
+      }
 
-      // Kalau perangkat kewalahan, ketajaman diturunkan sedikit demi sedikit, lalu bayangan dimatikan.
+      // Kalau perangkat kewalahan, ketajaman diturunkan sedikit demi sedikit.
       samples += 1;
       slow += delta;
       if (samples >= 45) {
-        const average = slow / samples;
-        if (average > 0.034 && steps < 4) {
-          steps += 1;
-          if (ratio > 1) {
-            ratio = Math.max(1, ratio - 0.25);
-            world.setRatio(ratio);
-          } else world.setShadows(false);
+        if (slow / samples > 0.034 && ratio > 1) {
+          ratio = Math.max(1, ratio - 0.25);
+          fit();
         }
         samples = 0;
         slow = 0;
@@ -132,38 +142,24 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       last = performance.now();
     });
     watcher.observe(host);
-    const sizer = new ResizeObserver(() => world?.resize());
+    const sizer = new ResizeObserver(fit);
     sizer.observe(view);
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     (async () => {
       try {
-        const style = getComputedStyle(document.documentElement);
-        const first = (name: string) => style.getPropertyValue(name).split(",")[0]!.trim();
-        const fonts = { display: first("--font-display"), body: first("--font-body"), arabic: first("--font-arabic") };
-        const [module] = await Promise.all([
-          import("./world"),
-          Promise.allSettled([
-            document.fonts.load(`800 40px ${fonts.display}`),
-            document.fonts.load(`500 40px ${fonts.display}`),
-            document.fonts.load(`600 20px ${fonts.body}`),
-            document.fonts.load(`700 20px ${fonts.arabic}`, "شطة"),
-          ]),
-        ]);
+        const module = await import("./reel");
         if (!alive) return;
-        world = new module.World(view, fonts, lite);
-        world.setRatio(ratio);
+        reel = new module.Reel(view, isTall());
+        fit();
         measure();
-        world.start(target);
+        reel.warm(target);
         paint(target);
         current = target;
-        world.set(current, 0, pointer);
-        world.render();
-        setMode("live");
         last = performance.now();
         frame = requestAnimationFrame(tick);
       } catch {
-        // Tanpa WebGL, cerita tetap bisa dibaca lewat gambar diam.
+        // Tanpa WebGL, cerita tetap bisa dibaca lewat foto diam.
         if (alive) setMode("flat");
       }
     })();
@@ -175,7 +171,7 @@ export function useFilm(root: RefObject<HTMLElement | null>, canvas: RefObject<H
       document.documentElement.removeAttribute("data-film");
       sizer.disconnect();
       window.removeEventListener("pointermove", onPointer);
-      world?.dispose();
+      reel?.dispose();
     };
   }, [root, canvas]);
 
