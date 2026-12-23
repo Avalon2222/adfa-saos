@@ -182,7 +182,8 @@ export function Footer() {
       {!site.official && (
         <p className="foot__note wrap">
           {t("Ini proyek konsep. Perusahaan, produk, stok, alamat, nomor, dan angka di situs ini adalah contoh. Dibuat oleh ", "This is a concept project. The company, products, stock, address, numbers and figures on this site are samples. Made by ")}
-          <a href={site.studio.url} target="_blank" rel="noopener noreferrer">{site.studio.name}</a>.
+          <a href={site.studio.url} target="_blank" rel="noopener noreferrer">{site.studio.name}</a>.{" "}
+          {t("Foto adegan berupa render ilustrasi dan foto Unsplash yang sudah disunting.", "Scene photos are illustrative renders and edited Unsplash photos.")}
         </p>
       )}
     </footer>

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml/badge.svg)](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml)
 
-**From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat dunia 3D yang bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu dituang di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
+**From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat rangkaian foto yang berganti dan bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu tersaji di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
 
 > **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
@@ -14,7 +14,7 @@ Demo: [adfa-saos.vercel.app](https://adfa-saos.vercel.app)
 
 A concept website for a tomato sauce and sambal maker. "ADFA Saos" is a made-up company, and every address, product, stock figure and batch code is sample data; the page says so itself.
 
-The opening is a scroll-driven 3D world rendered live in the browser, with no video and no downloaded models. One continuous day follows a single bottle: sunrise harvest of tomatoes and chilies, a truck ride to the factory, sorting, washing and kettles, a showcase of all 20 products, cartons stacked and stuffed into a container, a crane loading it onto a ship in Tanjung Priok, the sail to Jeddah at sunset, and finally a restaurant table at night where the sauce is poured over fries and fried chicken.
+The opening is a scroll-driven photo film: nineteen realistic stills that dissolve, wipe and open into each other as you scroll, each with a depth map so the foreground and background drift apart when the cursor moves. No video, no 3D library, just one small WebGL shader. The story follows a single bottle: sunrise harvest of tomatoes and chilies, a truck ride to the factory, washing, kettles and the bottling line, a family shot of all 20 products, pallets loaded into a container whose doors close on screen, the port of Tanjung Priok, the sail to Jeddah, and finally a restaurant table where the sauce is served with fries and grilled dishes.
 
 Below the story: a catalog of 20 products with a dish and heat finder, a daily stock board (factory, Jeddah warehouse, at sea), a container load calculator that turns an order into CBM, weight, pallets and the right container, batch tracking from farm block to restaurant, an export route map for seven ports, a partnership form, and an assistant that answers from the same data the page uses.
 
@@ -25,22 +25,22 @@ Indonesian by default, English with one click. No trackers, no third-party reque
 | | |
 | --- | --- |
 | ![Kebun](docs/screenshots/02-kebun.jpg) | ![Logistik](docs/screenshots/03-logistik.jpg) |
-| **01 Kebun.** Matahari terbit di Lembang. Petani memetik tomat dan cabai, peti terisi satu per satu. | **02 Logistik.** Peti naik ke truk berpendingin, kamera ikut menempel sepanjang jalan sampai gerbang pabrik. |
+| **01 Kebun.** Matahari terbit di Lembang, lalu kamera mendekat ke tangan petani yang memetik tomat dan cabai. | **02 Logistik.** Truk berlogo ADFA membawa hasil panen lewat jalan tol sampai ke pabrik. |
 | ![Pabrik](docs/screenshots/04-pabrik.jpg) | ![Produk](docs/screenshots/05-produk.jpg) |
-| **03 Pabrik.** Sortir, cuci, giling, lalu tiga ketel masak. Botol berjalan di lini pengisian, ditutup, dan diberi label. | **20 produk.** Sepuluh saus tomat dan sepuluh sambal muncul di rak, tiap kemasan dengan labelnya sendiri dalam huruf Latin dan Arab. |
+| **03 Pabrik.** Tomat dicuci di lini sortir, dimasak di ketel beruap, lalu botol berjalan di lini pengisian. | **20 produk.** Sepuluh saus tomat dan sepuluh sambal berjajar di podium, tiap kemasan dengan labelnya sendiri dalam huruf Latin dan Arab. |
 | ![Pengemasan](docs/screenshots/06-pengemasan.jpg) | ![Berlayar](docs/screenshots/07-berlayar.jpg) |
-| **04 Pengemasan.** Karton disusun di palet, dibungkus, lalu masuk peti kemas sampai pintunya ditutup. | **05 Ekspor.** Derek menurunkan peti kemas ke kapal, lalu kapal berlayar sementara kartu rute menghitung hari pelayaran. |
+| **04 Pengemasan.** Karton disusun di gudang, diangkat forklift ke peti kemas, lalu pintunya menutup di depan mata. | **05 Ekspor.** Pintu terbuka di pelabuhan, lalu kapal berlayar sementara kartu rute menghitung hari pelayaran. |
 | ![Jeddah](docs/screenshots/08-jeddah.jpg) | ![Meja makan](docs/screenshots/09-meja-makan.jpg) |
-| **Tiba di Jeddah.** Senja di tepi laut: pelabuhan, rumah-rumah Al-Balad, dan rumah makan dengan lampu yang baru menyala. | **06 Meja makan.** Kamera masuk lewat pintu lengkung, botol dibuka, dan saus dituang ke kentang dan ayam goreng. |
+| **Tiba di Jeddah.** Masjid terapung dan tepi laut kota, tempat karton masuk gudang distributor. | **06 Meja makan.** Hidangan panggang dan kentang goreng tersaji bersama saus yang sama. |
 
 Cara kerjanya:
 
-- Seluruh dunia dibangun dari kode dengan three.js: tanah, pohon, truk, mesin pabrik, kapal, kota, sampai 20 kemasan beserta labelnya. Tidak ada video dan tidak ada berkas model yang diunduh.
-- Satu angka posisi scroll menggerakkan semuanya: lintasan kamera, cahaya dari pagi sampai malam, dan tiap kejadian kecil seperti peti yang terisi atau saus yang mengalir.
-- Tiap bagian dunia baru dibangun saat hampir terlihat dan disembunyikan lagi setelah lewat, jadi beban perangkat tetap ringan.
-- Kalau perangkat kewalahan, ketajaman gambar diturunkan sedikit demi sedikit, lalu bayangan dimatikan.
-- Di layar tegak (HP) kamera memakai lintasan sendiri supaya objek utamanya tetap di tengah.
-- Tanpa WebGL atau saat *reduce motion* aktif, cerita tampil sebagai gambar diam bernomor dan seluruh isi tetap terbaca. Ada tautan "Lewati cerita" dan navigasi babak untuk pengguna keyboard.
+- Adegan bukan video. Tiap babak adalah foto diam ditambah peta kedalaman; satu shader WebGL kecil (tanpa pustaka 3D) mencampur dua foto dan menggeser benda dekat lebih jauh daripada latar saat kursor bergerak atau halaman digulung.
+- Satu angka posisi scroll menggerakkan semuanya: foto mana yang terlihat, zoom dan geser kamera, cara berpindah (larut, sapuan, dari depan ke belakang, lingkaran, pintu peti kemas), sampai kartu keterangan.
+- Air laut beriak dan uap ketel bergerak pelan, jadi adegan tetap hidup walau halaman diam.
+- Foto dimuat saat hampir terlihat dan dilepas lagi setelah lewat, jadi beban perangkat tetap ringan. Kalau perangkat kewalahan, ketajaman gambar diturunkan sedikit demi sedikit.
+- Layar tegak (HP) memakai potongan foto potret sendiri supaya objek utamanya tetap di tengah.
+- Tanpa WebGL atau saat *reduce motion* aktif, cerita tampil sebagai foto diam bernomor dan seluruh isi tetap terbaca. Ada tautan "Lewati cerita" dan navigasi babak untuk pengguna keyboard.
 
 ## Fitur
 
@@ -90,7 +90,7 @@ Untuk memakainya di perusahaan sungguhan, isi nama, alamat, dan nomor di `site.t
 Semua isi halaman tinggal di berkas data dan mudah diganti:
 
 - `src/data/site.ts`: nama, alamat, kontak.
-- `src/data/products.ts`: 20 produk dengan kemasan, ukuran karton, warna label, dan pasangan hidangannya. Label di adegan 3D dan foto katalog dibuat dari berkas ini.
+- `src/data/products.ts`: 20 produk dengan kemasan, ukuran karton, warna label, dan pasangan hidangannya. Label pada foto katalog dibuat dari berkas ini.
 - `src/data/ports.ts`: pelabuhan tujuan dan lama pelayaran.
 - `src/data/story.ts`: teks keterangan tiap babak adegan.
 - `src/lib/stock.ts` dan `src/lib/batch.ts`: stok dan riwayat batch contoh. Di sinilah sambungan ke sistem gudang yang sebenarnya dipasang.
@@ -110,35 +110,36 @@ Buka `http://localhost:3000`. Beberapa parameter berguna untuk demo:
 - `?kode=AS-T01-261204-B#lacak` langsung membuka hasil lacak kode tersebut. Kode batch memuat tanggal masak dan hanya bisa dilacak selama 150 hari, jadi pakai contoh kode yang selalu tampil di bawah kolom lacak bila kode ini sudah kedaluwarsa.
 
 ```bash
-npm test          # 50 tes untuk stok, muatan, lacak batch, penawaran, tanya jawab, dan konsistensi data
+npm test          # 51 tes untuk stok, muatan, lacak batch, penawaran, tanya jawab, urutan adegan, dan konsistensi data
 npm run typecheck
 npm run build
 ```
 
 Asisten berjalan tanpa konfigurasi. Untuk kalimat pembuka dari model bahasa, isi `GROQ_API_KEY` (lihat `.env.example`); faktanya tetap dibatasi pada data di `src/data/`. Respons `/api/chat` memuat `mode`: `ai` kalau pembukanya ditulis model, `quick` kalau seluruhnya dari mesin aturan. Setiap permintaan menulis satu baris `[chat]` di log server.
 
-Gambar katalog dan gambar diam adegan dipotret dari dunia 3D yang sama. Kalau data produk atau adegannya berubah, potret ulang dengan `node scripts/potret.cjs` saat server pengembangan berjalan (butuh Playwright dan sharp). Garis pantai peta dibuat `node scripts/peta.mjs` (butuh `world-atlas` dan `topojson-client`).
+Foto adegan ada di `public/film/` (lanskap `-lebar`, potret `-tegak`, dan peta kedalaman `-d`), foto katalog di `public/products/`. Urutan foto, lama tampil, dan cara berpindahnya diatur di `src/film/shots.ts`. Garis pantai peta dibuat `node scripts/peta.mjs` (butuh `world-atlas` dan `topojson-client`).
 
 ## Struktur
 
 ```
-src/film/        dunia 3D: alur waktu, kamera, cahaya, dan tiap babak (kebun, truk, pabrik, kemas, pelabuhan, pesisir, meja)
+src/film/        adegan scroll: alur waktu, daftar foto, dan penggambar WebGL
 src/components/  tampilan tiap bagian halaman
 src/data/        isi: perusahaan, produk, pelabuhan, teks cerita, garis pantai
 src/lib/         mesin: stok, muatan, lacak batch, penawaran, tanya jawab
 src/app/         halaman, gaya, dan rute /api/chat
-public/          gambar katalog dan gambar diam adegan
-scripts/         pemotret gambar dan pembuat peta
+public/          foto adegan dan foto katalog
+scripts/         pembuat peta
 tests/           tes mesin dan konsistensi data
 ```
 
-Dibangun dengan Next.js 16, React 19, TypeScript, three.js, dan CSS biasa.
+Dibangun dengan Next.js 16, React 19, TypeScript, WebGL, dan CSS biasa, tanpa pustaka tambahan.
 
 ## Kredit
 
 - Garis pantai pada peta ekspor: [Natural Earth](https://www.naturalearthdata.com) (domain publik), lewat world-atlas.
 - Font: Bricolage Grotesque, Instrument Sans, Spline Sans Mono, dan Noto Kufi Arabic (SIL Open Font License).
-- Seluruh gambar di situs ini dirender dari adegan 3D proyek ini sendiri, bukan foto produk atau tempat nyata.
+- Foto kebun, panen, dan pabrik adalah render ilustrasi. Foto 20 produk adalah foto kemasan polos yang diberi label ADFA Saos; perusahaan dan produknya rekaan.
+- Foto lain dari [Unsplash](https://unsplash.com/license) dan sudah disunting (dipotong, merek lain dihapus, logo ADFA ditambahkan di truk dan peti kemas): jalan tol oleh [@liliantruong2603](https://unsplash.com/photos/Na84uBf3UXM), truk oleh [@mavic101](https://unsplash.com/photos/LhgEKILDWTg), gudang oleh [@rebylulu](https://unsplash.com/photos/I-_wYj9yOzw), forklift dan peti kemas oleh [@solomen](https://unsplash.com/photos/tw_2KG48-vg), dalam peti kemas oleh [@elevatebeer](https://unsplash.com/photos/dI-aXC7DWpQ), dinding peti kemas oleh [@cameramandan83](https://unsplash.com/photos/_0McNFIL8h0), pelabuhan oleh [@harisillahi](https://unsplash.com/photos/9VmKFc_c748), kapal oleh [@ventiviews](https://unsplash.com/photos/FPKnAO-CF6M), masjid terapung Jeddah oleh [@i_alorabi](https://unsplash.com/photos/_ABfNIGGsZk), tepi laut Jeddah oleh [@asimalghamdi](https://unsplash.com/photos/635VLTHmmdI), hidangan oleh [@aizerd](https://unsplash.com/photos/2j17J8psiTw), kentang goreng oleh [@sahandbabali](https://unsplash.com/photos/zyflw51sLuk), serta dasar kemasan jar, kaleng, dan pouch oleh [@personal_graphic](https://unsplash.com/photos/RUqCyjDQZ-A), [@gabrecameron](https://unsplash.com/photos/xxgQJN6D4iY), dan [@latikasar](https://unsplash.com/photos/RBBvxvE04nM).
 
 ## Lisensi
 
