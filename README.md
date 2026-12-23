@@ -1,5 +1,7 @@
 # ADFA Saos
 
+[![CI](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml/badge.svg)](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml)
+
 **From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat dunia 3D yang bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu dituang di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
 
 > **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
