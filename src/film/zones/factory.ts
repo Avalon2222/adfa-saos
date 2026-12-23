@@ -183,7 +183,7 @@ export function buildFactory(ctx: Ctx): Zone {
   part(still, G.rbox(12.9, 1.3, 1.5, 0.1, 2), paint("#fff4e2", { rough: 0.6 }), [SHOW, 0.8, -3.2]);
   part(still, G.rbox(12.9, 3.3, 1.5, 0.1, 2), paint("#fff4e2", { rough: 0.6 }), [SHOW, 1.8, -4.8]);
   for (const [y, z] of [[1.3, -2.44], [3.3, -4.04]] as const) part(still, G.rbox(12.92, 0.16, 0.05, 0.02, 1), red, [SHOW, y, z]);
-  part(still, G.plane(7.4, 1.48), paint("#ffffff", { map: signTexture(ctx.fonts, ["20 PRODUK", "10 saus tomat · 10 sambal"], { back: "#1e5b3c", ink: "#fff4e2", width: 1024, height: 205 }), rough: 0.8 }), [SHOW, 7.55, -5.88]).castShadow = false;
+  part(still, G.plane(7.4, 1.48), paint("#ffffff", { map: signTexture(ctx.fonts, ["20 PRODUK", "10 saus tomat · 10 sambal"], { back: "#1e5b3c", ink: "#fff4e2", width: 1024, height: 205 }), rough: 0.8 }), [SHOW, 6.4, -5.88]).castShadow = false;
 
   bake(still);
 

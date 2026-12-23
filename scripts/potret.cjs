@@ -8,11 +8,12 @@ const sharp = require("sharp");
 const fs = require("node:fs");
 const path = require("node:path");
 
-/** POTRET=produk atau POTRET=adegan untuk memotret sebagian saja. */
+/** POTRET=produk atau POTRET=adegan untuk memotret sebagian saja. ADEGAN=produk,meja membatasi adegan yang dipotret ulang. */
 const only = process.env.POTRET || "";
+const scenes = (process.env.ADEGAN || "").split(",").filter(Boolean);
 const base = process.env.STUDIO_URL || "http://localhost:3000/studio";
 const root = path.join(__dirname, "..", "public");
-const stills = { pembuka: 0, kebun: 0.105, logistik: 0.24, pabrik: 0.4, produk: 0.51, kemas: 0.615, ekspor: 0.798, jeddah: 0.848, meja: 1 };
+const stills = { pembuka: 0, kebun: 0.105, logistik: 0.24, pabrik: 0.4, produk: 0.524, kemas: 0.615, ekspor: 0.798, jeddah: 0.848, meja: 1 };
 const skus = [...Array.from({ length: 10 }, (_, i) => `T${String(i + 1).padStart(2, "0")}`), ...Array.from({ length: 10 }, (_, i) => `S${String(i + 1).padStart(2, "0")}`)];
 const flags = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 
@@ -37,11 +38,11 @@ const bytes = (url) => Buffer.from(url.split(",")[1], "base64");
   const browser = await chromium.launch({ args: flags });
   for (const [name, width, height] of [["lebar", 1600, 900], ["tegak", 900, 1600]]) {
     const page = await open(browser, width, height);
-    for (const [key, p] of only === "produk" ? [] : Object.entries(stills)) {
+    for (const [key, p] of only === "produk" ? [] : Object.entries(stills).filter(([key]) => !scenes.length || scenes.includes(key))) {
       await sharp(bytes(await shot(page, p))).webp({ quality: 80 }).toFile(path.join(root, "stills", `${key}-${name}.webp`));
       console.log("adegan", key, name);
     }
-    if (name === "lebar" && only !== "produk") await sharp(bytes(await shot(page, 0.24))).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 86 }).toFile(path.join(root, "og.jpg"));
+    if (name === "lebar" && only !== "produk" && !scenes.length) await sharp(bytes(await shot(page, 0.24))).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 86 }).toFile(path.join(root, "og.jpg"));
     if (name === "lebar" && only !== "adegan") {
       for (const sku of skus) {
         const url = await page.evaluate((code) => window.film.product(code), sku);
