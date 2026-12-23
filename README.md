@@ -115,7 +115,7 @@ npm run typecheck
 npm run build
 ```
 
-Asisten berjalan tanpa konfigurasi. Untuk kalimat pembuka dari model bahasa, isi `GROQ_API_KEY` (lihat `.env.example`); faktanya tetap dibatasi pada data di `src/data/`. Setiap permintaan menulis satu baris `[chat]` di log server.
+Asisten berjalan tanpa konfigurasi. Untuk kalimat pembuka dari model bahasa, isi `GROQ_API_KEY` (lihat `.env.example`); faktanya tetap dibatasi pada data di `src/data/`. Respons `/api/chat` memuat `mode`: `ai` kalau pembukanya ditulis model, `quick` kalau seluruhnya dari mesin aturan. Setiap permintaan menulis satu baris `[chat]` di log server.
 
 Gambar katalog dan gambar diam adegan dipotret dari dunia 3D yang sama. Kalau data produk atau adegannya berubah, potret ulang dengan `node scripts/potret.cjs` saat server pengembangan berjalan (butuh Playwright dan sharp). Garis pantai peta dibuat `node scripts/peta.mjs` (butuh `world-atlas` dan `topojson-client`).
 
