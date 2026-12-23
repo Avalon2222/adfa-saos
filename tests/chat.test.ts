@@ -195,6 +195,10 @@ test("tulisan model ditolak kalau menyebut uang atau mengarang angka", () => {
   assert.equal(readModelText("It costs 12 USD per carton.", engine, today), null);
   assert.equal(readModelText("ok", engine, today), null);
   assert.equal(readModelText("**Stok aman**, silakan lihat rinciannya.", engine, today), "Stok aman, silakan lihat rinciannya.");
+  const fits = ask("saus apa yang cocok buat nasi mandi, terus muat berapa karton di 20 feet?");
+  assert.equal(readModelText("Satu peti 20 feet memuat sekitar 2\u202f009 karton.", fits, today), "Satu peti 20 feet memuat sekitar 2.009 karton.");
+  assert.equal(readModelText("A 20 foot box holds about 2 009 cartons.", fits, today, "en"), "A 20 foot box holds about 2,009 cartons.");
+  assert.notEqual(readModelText("Isinya 600 400 karton campur.", fits, today), "Isinya 600.400 karton campur.");
   const plain = ask("halo");
   assert.equal(readModelText("Halo, silakan lihat kartu di bawah ini.", plain, today), null);
 });

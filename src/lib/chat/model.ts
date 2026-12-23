@@ -74,13 +74,14 @@ function tidy(raw: string): string {
 const money = /(?:\brp\.?\s*\d|\busd\b|\bsar\b|\$\s*\d|\briyal\b|\brupiah\b|\bdollars?\b)/i;
 
 /** Memeriksa tulisan model. Null berarti tidak layak tampil dan jawaban mesin yang dipakai. */
-export function readModelText(content: string, engine: Answer, today: string): string | null {
-  const text = tidy(content);
+export function readModelText(content: string, engine: Answer, today: string, lang: Lang = "id"): string | null {
+  const known = `${knowledge()}\n${engine.text}\n${cardFacts(engine.cards, today)}`.replace(/(\d)[.,](?=\d{3}\b)/g, "$1");
+  // Model kadang menulis ribuan dengan spasi ("2 009"); samakan dengan penulisan di situs.
+  const text = tidy(content).replace(/\b(\d{1,3})[ \u00a0\u2009\u202f](\d{3})\b/g, (whole, head: string, tail: string) => (known.includes(`${head}${tail}`) ? `${head}${lang === "en" ? "," : "."}${tail}` : whole));
   if (text.length < 8 || text.length > 900) return null;
   if (money.test(text)) return null;
   if (!engine.cards.length && /kartu|card below|di bawah ini/i.test(text)) return null;
   // Setiap angka dua digit atau lebih harus berasal dari pengetahuan atau jawaban mesin.
-  const known = `${knowledge()}\n${engine.text}\n${cardFacts(engine.cards, today)}`.replace(/(\d)[.,](?=\d{3}\b)/g, "$1");
   const numbers = text.replace(/(\d)[.,](?=\d{3}\b)/g, "$1").match(/\d{2,}/g) ?? [];
   if (numbers.some((value) => !known.includes(value))) return null;
   return text;
@@ -127,7 +128,7 @@ export async function reply(turns: Turn[], pageLang: Lang, today: string, key: s
         continue;
       }
       const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-      const text = readModelText(data.choices?.[0]?.message?.content ?? "", engine, today);
+      const text = readModelText(data.choices?.[0]?.message?.content ?? "", engine, today, lang);
       log.push(`${model.id}=${text ? "ok" : "rejected"}`);
       if (text) {
         console.log(`[chat] ai ${log.join(" ")}`);
