@@ -46,7 +46,7 @@ export function PackShot({ product, eager = false }: { product: Product; eager?:
   return (
     <span className="shot" style={{ ["--tone" as string]: product.tone.label }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/products/${product.sku}.webp`} alt={tx(product.name)} width={576} height={720} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img src={`/products/${product.sku}.webp`} alt={tx(product.name)} width={720} height={900} loading={eager ? "eager" : "lazy"} decoding="async" />
     </span>
   );
 }
