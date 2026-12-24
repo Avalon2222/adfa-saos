@@ -6,7 +6,7 @@
 
 > **Proyek konsep** rancangan [ADFA STONES](https://adfastones.com/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
-Demo: [adfa-saos.vercel.app](https://adfa-saos.vercel.app)
+Demo: [saos.adfastones.com](https://saos.adfastones.com)
 
 ![Pembuka](docs/screenshots/01-pembuka.jpg)
 
