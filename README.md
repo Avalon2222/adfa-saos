@@ -4,7 +4,7 @@
 
 **From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat rangkaian foto yang berganti dan bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu dituang di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
 
-> **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
+> **Proyek konsep** rancangan [ADFA STONES](https://adfastones.com/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
 Demo: [adfa-saos.vercel.app](https://adfa-saos.vercel.app)
 

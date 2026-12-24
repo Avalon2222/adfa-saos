@@ -171,7 +171,7 @@ test("semua jawaban mesin rapi: tidak kosong, tidak menyebut uang, kartu mengara
       assert.doesNotMatch(reply.text, money, question);
       assert.doesNotMatch(reply.text, /undefined|NaN|\[object/, question);
       for (const card of reply.cards) {
-        if (card.kind === "link") assert.match(card.href, /^(#(perjalanan|produk|stok|muatan|lacak|ekspor|kontak)|https:\/\/adfa-stones\.vercel\.app\/)/, question);
+        if (card.kind === "link") assert.match(card.href, /^(#(perjalanan|produk|stok|muatan|lacak|ekspor|kontak)|https:\/\/adfastones\.com\/)/, question);
         if (card.kind === "products" || card.kind === "stock") assert.ok(card.skus.every((sku) => products.some((product) => product.sku === sku)));
       }
     }
