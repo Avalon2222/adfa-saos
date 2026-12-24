@@ -33,8 +33,8 @@ export function Film() {
           </h1>
           <p className="film__lede">
             {t(
-              "Ikuti satu botol ADFA Saos: dipetik, dimasak, dikemas, berlayar 8.500 km, lalu tersaji di rumah makan Arab Saudi.",
-              "Follow one bottle of ADFA Saos: picked, cooked, packed, shipped 8,500 km, then served at a restaurant in Saudi Arabia.",
+              "Ikuti satu botol ADFA Saos: dipetik, dimasak, dikemas, berlayar 8.500 km, lalu dituang di rumah makan Arab Saudi.",
+              "Follow one bottle of ADFA Saos: picked, cooked, packed, shipped 8,500 km, then poured at a restaurant in Saudi Arabia.",
             )}
           </p>
           <div className="film__cta">
@@ -49,7 +49,7 @@ export function Film() {
         </div>
 
         {captions.map((caption) => (
-          <article key={caption.id} className={caption.slim ? "cap cap--slim" : "cap"} data-band={caption.band.join(",")}>
+          <article key={caption.id} className={`cap${caption.slim ? " cap--slim" : ""}${caption.narrow ? " cap--narrow" : ""}`} data-band={caption.band.join(",")}>
             <p className="cap__kicker">{tx(caption.kicker)}</p>
             <h2>{tx(caption.title)}</h2>
             <p className="cap__body">{tx(caption.body)}</p>

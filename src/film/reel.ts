@@ -4,7 +4,7 @@
  * Tanpa pustaka; hanya satu program shader dan beberapa tekstur.
  */
 import type { Cut, Shot } from "./shots.ts";
-import { cameraAt, frameAt, shots } from "./shots.ts";
+import { cameraAt, frameAt, keepInView, shots } from "./shots.ts";
 
 const VERTEX = `
 attribute vec2 aPos;
@@ -383,12 +383,13 @@ export class Reel {
     const image = this.tall ? TALL : WIDE;
     const fitX = screen > image ? 1 : screen / image;
     const fitY = screen > image ? image / screen : 1;
-    const cam = cameraAt(index, p);
+    const cam = cameraAt(index, p, this.tall);
     const zoom = cam.zoom * push;
     // Geseran dibatasi supaya tepi foto tidak pernah masuk layar.
     const roomX = Math.max(0, 0.5 - (0.5 * fitX) / zoom - 0.01);
     const roomY = Math.max(0, 0.5 - (0.5 * fitY) / zoom - 0.01);
-    const x = Math.max(-roomX, Math.min(roomX, cam.x));
+    const aim = this.tall ? cam.x : keepInView(cam.x, (0.5 * fitX) / zoom, shot.keep);
+    const x = Math.max(-roomX, Math.min(roomX, aim));
     const y = Math.max(-roomY, Math.min(roomY, cam.y));
     gl.uniform2f(this.uniforms[`uFit${suffix}`]!, fitX, fitY);
     gl.uniform4f(this.uniforms[`uCam${suffix}`]!, zoom, x, y, shot.depth);

@@ -21,6 +21,10 @@ export type Shot = {
   zoom: [number, number];
   /** Geser awal dan akhir, dalam pecahan lebar dan tinggi foto: [x0, y0, x1, y1]. */
   pan: [number, number, number, number];
+  /** Geser khusus foto potret, bila komposisinya berbeda dari foto lanskap. */
+  panTall?: [number, number, number, number];
+  /** Rentang mendatar foto lanskap (pecahan lebar) yang dijaga tetap terlihat di layar yang lebih sempit dari fotonya. */
+  keep?: [number, number];
   /** Kekuatan kesan kedalaman saat kursor bergerak. */
   depth: number;
   /** Benda dekat membesar lebih cepat daripada latar selama foto terlihat. */
@@ -54,7 +58,7 @@ const drafts: Draft[] = [
   { id: "masjid", chapter: "ekspor", from: 0.834, to: 0.866, enter: "larut", zoom: [1.07, 1.15], pan: [-0.012, 0.008, 0.01, 0], effect: "air" },
   { id: "korniche", chapter: "meja", from: 0.866, to: 0.896, enter: "sapu", angle: 180, zoom: [1.14, 1.06], pan: [0.014, 0, -0.012, 0], effect: "air" },
   { id: "hidangan", chapter: "meja", from: 0.896, to: 0.94, enter: "dalam", zoom: [1.07, 1.18], pan: [-0.014, -0.006, 0.014, 0.008], depth: 1.25 },
-  { id: "meja", chapter: "meja", from: 0.94, to: 1, enter: "larut", zoom: [1.16, 1.06], pan: [0.03, 0.012, 0.012, 0.004], depth: 1.25 },
+  { id: "meja", chapter: "meja", from: 0.94, to: 1, enter: "larut", zoom: [1.13, 1.05], pan: [0.04, 0.02, 0.022, 0.004], panTall: [0.1, 0.08, 0.1, 0.08], keep: [0.3, 0.915], depth: 1.25 },
 ];
 
 export const shots: Shot[] = drafts.map((draft) => ({ blend: BLEND, depth: 1, dolly: 0.05, pan: [0, 0, 0, 0], ...draft }));
@@ -90,8 +94,9 @@ export function frameAt(p: number): Frame {
 }
 
 /** Posisi kamera sebuah foto di p: zoom dan geser, sudah termasuk masa perpindahan masuk dan keluar. */
-export function cameraAt(index: number, p: number): { zoom: number; x: number; y: number; t: number } {
+export function cameraAt(index: number, p: number, tall = false): { zoom: number; x: number; y: number; t: number } {
   const shot = shots[index]!;
+  const pan = (tall && shot.panTall) || shot.pan;
   const next = shots[index + 1];
   const start = shot.from - (index > 0 ? shot.blend : 0);
   const end = shot.to + (next ? next.blend : 0);
@@ -99,9 +104,21 @@ export function cameraAt(index: number, p: number): { zoom: number; x: number; y
   return {
     t,
     zoom: shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * t,
-    x: shot.pan[0] + (shot.pan[2] - shot.pan[0]) * t,
-    y: shot.pan[1] + (shot.pan[3] - shot.pan[1]) * t,
+    x: pan[0] + (pan[2] - pan[0]) * t,
+    y: pan[1] + (pan[3] - pan[1]) * t,
   };
+}
+
+/**
+ * Geser mendatar yang menjaga rentang `keep` tetap di dalam layar. `half` adalah setengah lebar foto
+ * yang terlihat. Bila rentangnya lebih lebar dari layar, tengah rentang yang dipakai.
+ */
+export function keepInView(x: number, half: number, keep?: [number, number]): number {
+  if (!keep) return x;
+  const least = keep[1] - half - 0.5;
+  const most = keep[0] + half - 0.5;
+  if (least > most) return (least + most) / 2;
+  return Math.max(least, Math.min(most, x));
 }
 
 /** Foto yang dipakai untuk keterangan pada mode tanpa gerak. */

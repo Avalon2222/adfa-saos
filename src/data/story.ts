@@ -15,6 +15,8 @@ export type Caption = {
   link?: { href: string; label: Text };
   /** Keterangan ringkas satu baris, dipakai saat adegannya sendiri yang perlu terlihat utuh. */
   slim?: boolean;
+  /** Kartu lebih ramping di layar lebar, supaya isi adegan di sebelahnya tidak tertutup. */
+  narrow?: boolean;
 };
 
 const same = (text: string): Text => ({ id: text, en: text });
@@ -137,11 +139,12 @@ export const captions: Caption[] = [
     chapter: "meja",
     band: [0.9, 0.912, 0.958, 0.968],
     kicker: { id: "06 · Meja makan", en: "06 · The table" },
-    title: { id: "Tersaji di meja pelanggan", en: "Served at the customer's table" },
+    title: { id: "Dituang di meja pelanggan", en: "Poured at the customer's table" },
     body: {
-      id: "Di rumah makan tepi laut, saus yang sama dituang ke mangkuk dan disajikan bersama kentang goreng dan hidangan panggang.",
-      en: "At a seaside restaurant, that same sauce is poured into a bowl and served with fries and grilled dishes.",
+      id: "Di rumah makan tepi laut Jeddah, botol yang sama dibuka dan sausnya dituang ke kentang goreng dan sate ayam panggang.",
+      en: "At a seaside restaurant in Jeddah, that same bottle is opened and poured over fries and grilled chicken skewers.",
     },
     facts: [],
+    narrow: true,
   },
 ];

@@ -12,7 +12,7 @@ const arabic = localFont({ src: "../fonts/kufi-arabic.woff2", variable: "--font-
 const home = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 const title = "ADFA Saos · Saus tomat & sambal dari kebun sampai meja makan";
 const description =
-  "Ikuti perjalanan satu botol saus: dipetik di Lembang, dimasak di Cikarang, berlayar ke Jeddah, lalu tersaji di meja rumah makan. Lengkap dengan 20 produk, stok harian, kalkulator muatan kontainer, dan pelacakan batch.";
+  "Ikuti perjalanan satu botol saus: dipetik di Lembang, dimasak di Cikarang, berlayar ke Jeddah, lalu dituang di meja rumah makan. Lengkap dengan 20 produk, stok harian, kalkulator muatan kontainer, dan pelacakan batch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(home),

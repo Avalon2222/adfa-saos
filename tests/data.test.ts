@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { ports } from "../src/data/ports.ts";
 import { dishes, productBySku, productBySlug, products } from "../src/data/products.ts";
 import { captions, chapterNames } from "../src/data/story.ts";
-import { cameraAt, frameAt, shots, stillFor } from "../src/film/shots.ts";
+import { cameraAt, frameAt, keepInView, shots, stillFor } from "../src/film/shots.ts";
 import { chapterAt, chapters, SAIL, voyage } from "../src/film/timeline.ts";
 
 test("katalog berisi 20 produk: 10 saus tomat dan 10 sambal", () => {
@@ -111,6 +111,24 @@ test("di setiap posisi scroll ada foto yang terlihat, dan perpindahannya mulus",
   assert.equal(shots[door + 1]!.enter, "buka");
   const shut = frameAt((shots[door]!.from + shots[door]!.to) / 2);
   assert.deepEqual({ a: shut.a, b: shut.b, mix: shut.mix }, { a: door, b: door, mix: 0 });
+});
+
+test("adegan terakhir: botol dan piring tetap terlihat di layar sempit", () => {
+  const pour = shots[shots.length - 1]!;
+  assert.equal(pour.id, "meja");
+  assert.ok(pour.keep && pour.keep[0] < pour.keep[1] && pour.keep[0] >= 0 && pour.keep[1] <= 1);
+  const keep = pour.keep!;
+  // Layar lebar: geser dari sutradara dibiarkan apa adanya.
+  assert.equal(keepInView(0.03, 0.43, keep), 0.03);
+  // Layar 4:3: seluruh rentang masih muat, jadi kedua tepinya harus masuk layar.
+  const half = 0.35;
+  const x = keepInView(0.03, half, keep);
+  assert.ok(0.5 + x - half <= keep[0] + 1e-9 && 0.5 + x + half >= keep[1] - 1e-9);
+  // Layar yang lebih sempit dari rentangnya: tengah rentang yang dipakai.
+  assert.ok(Math.abs(0.5 + keepInView(0, 0.2, keep) - (keep[0] + keep[1]) / 2) < 1e-9);
+  assert.equal(keepInView(0.02, 0.3), 0.02);
+  // Foto potret boleh punya geser sendiri.
+  assert.deepEqual([cameraAt(shots.length - 1, 0.97, true).x, cameraAt(shots.length - 1, 0.97).x > 0], [pour.panTall![0], true]);
 });
 
 test("kapal berangkat dari Priok dan tiba di Jeddah tanpa mundur", () => {

@@ -1071,6 +1071,10 @@ button.chip:hover {
   white-space: nowrap;
 }
 
+.cap--narrow {
+  width: min(340px, calc(100% - 36px));
+}
+
 .film__end {
   width: min(520px, calc(100% - 36px));
 }
