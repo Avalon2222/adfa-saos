@@ -11,7 +11,7 @@ export const site = {
   since: 2009,
   /** false = situs masih berupa demo: muncul keterangan proyek konsep dan mesin pencari tidak mengindeks. */
   official: false,
-  studio: { name: "ADFA STONES", url: "https://adfa-stones.vercel.app/?ref=adfa-saos" },
+  studio: { name: "ADFA STONES", url: "https://adfastones.com/?ref=adfa-saos" },
   factory: {
     street: "Jl. Industri Selatan Blok F-12",
     area: "Kawasan Industri Cikarang",
