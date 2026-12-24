@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml/badge.svg)](https://github.com/Avalon2222/adfa-saos/actions/workflows/ci.yml)
 
-**From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat rangkaian foto yang berganti dan bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu tersaji di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
+**From farm to table, one scroll.** Website produsen saus tomat dan sambal yang menceritakan perjalanan satu botol saus lewat rangkaian foto yang berganti dan bergerak mengikuti scroll: tomat dan cabai dipetik di kebun, diangkut truk ke pabrik, dimasak dan dibotolkan, dikemas ke peti kemas, berlayar ke Jeddah, lalu dituang di meja rumah makan. Di bawahnya ada katalog 20 produk, papan stok harian, kalkulator muatan kontainer, lacak batch, peta rute ekspor, dan asisten tanya jawab.
 
 > **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=adfa-saos). ADFA Saos di sini adalah perusahaan rekaan. Alamat, kontak, produk, stok, kode batch, dan seluruh angka di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
@@ -14,7 +14,7 @@ Demo: [adfa-saos.vercel.app](https://adfa-saos.vercel.app)
 
 A concept website for a tomato sauce and sambal maker. "ADFA Saos" is a made-up company, and every address, product, stock figure and batch code is sample data; the page says so itself.
 
-The opening is a scroll-driven photo film: nineteen realistic stills that dissolve, wipe and open into each other as you scroll, each with a depth map so the foreground and background drift apart when the cursor moves. No video, no 3D library, just one small WebGL shader. The story follows a single bottle: sunrise harvest of tomatoes and chilies, a truck ride to the factory, washing, kettles and the bottling line, a family shot of all 20 products, pallets loaded into a container whose doors close on screen, the port of Tanjung Priok, the sail to Jeddah, and finally a restaurant table where the sauce is served with fries and grilled dishes.
+The opening is a scroll-driven photo film: nineteen realistic stills that dissolve, wipe and open into each other as you scroll, each with a depth map so the foreground and background drift apart when the cursor moves. No video, no 3D library, just one small WebGL shader. The story follows a single bottle: sunrise harvest of tomatoes and chilies, a truck ride to the factory, washing, kettles and the bottling line, a family shot of all 20 products, pallets loaded into a container whose doors close on screen, the port of Tanjung Priok, the sail to Jeddah, and finally a restaurant table where the bottle is poured over fries and grilled chicken.
 
 Below the story: a catalog of 20 products with a dish and heat finder, a daily stock board (factory, Jeddah warehouse, at sea), a container load calculator that turns an order into CBM, weight, pallets and the right container, batch tracking from farm block to restaurant, an export route map for seven ports, a partnership form, and an assistant that answers from the same data the page uses.
 
@@ -31,7 +31,7 @@ Indonesian by default, English with one click. No trackers, no third-party reque
 | ![Pengemasan](docs/screenshots/06-pengemasan.jpg) | ![Berlayar](docs/screenshots/07-berlayar.jpg) |
 | **04 Pengemasan.** Karton disusun di gudang, diangkat forklift ke peti kemas, lalu pintunya menutup di depan mata. | **05 Ekspor.** Pintu terbuka di pelabuhan, lalu kapal berlayar sementara kartu rute menghitung hari pelayaran. |
 | ![Jeddah](docs/screenshots/08-jeddah.jpg) | ![Meja makan](docs/screenshots/09-meja-makan.jpg) |
-| **Tiba di Jeddah.** Masjid terapung dan tepi laut kota, tempat karton masuk gudang distributor. | **06 Meja makan.** Hidangan panggang dan kentang goreng tersaji bersama saus yang sama. |
+| **Tiba di Jeddah.** Masjid terapung dan tepi laut kota, tempat karton masuk gudang distributor. | **06 Meja makan.** Botol ADFA dibuka dan sausnya dituang ke kentang goreng dan sate ayam panggang. |
 
 Cara kerjanya:
 
@@ -138,8 +138,8 @@ Dibangun dengan Next.js 16, React 19, TypeScript, WebGL, dan CSS biasa, tanpa pu
 
 - Garis pantai pada peta ekspor: [Natural Earth](https://www.naturalearthdata.com) (domain publik), lewat world-atlas.
 - Font: Bricolage Grotesque, Instrument Sans, Spline Sans Mono, dan Noto Kufi Arabic (SIL Open Font License).
-- Foto kebun, panen, dan pabrik adalah render ilustrasi. Foto 20 produk adalah foto kemasan polos yang diberi label ADFA Saos; perusahaan dan produknya rekaan.
-- Foto lain dari [Unsplash](https://unsplash.com/license) dan sudah disunting (dipotong, merek lain dihapus, logo ADFA ditambahkan di truk dan peti kemas): jalan tol oleh [@liliantruong2603](https://unsplash.com/photos/Na84uBf3UXM), truk oleh [@mavic101](https://unsplash.com/photos/LhgEKILDWTg), gudang oleh [@rebylulu](https://unsplash.com/photos/I-_wYj9yOzw), forklift dan peti kemas oleh [@solomen](https://unsplash.com/photos/tw_2KG48-vg), dalam peti kemas oleh [@elevatebeer](https://unsplash.com/photos/dI-aXC7DWpQ), dinding peti kemas oleh [@cameramandan83](https://unsplash.com/photos/_0McNFIL8h0), pelabuhan oleh [@harisillahi](https://unsplash.com/photos/9VmKFc_c748), kapal oleh [@ventiviews](https://unsplash.com/photos/FPKnAO-CF6M), masjid terapung Jeddah oleh [@i_alorabi](https://unsplash.com/photos/_ABfNIGGsZk), tepi laut Jeddah oleh [@asimalghamdi](https://unsplash.com/photos/635VLTHmmdI), hidangan oleh [@aizerd](https://unsplash.com/photos/2j17J8psiTw), kentang goreng oleh [@sahandbabali](https://unsplash.com/photos/zyflw51sLuk), serta dasar kemasan jar, kaleng, dan pouch oleh [@personal_graphic](https://unsplash.com/photos/RUqCyjDQZ-A), [@gabrecameron](https://unsplash.com/photos/xxgQJN6D4iY), dan [@latikasar](https://unsplash.com/photos/RBBvxvE04nM).
+- Foto kebun, panen, pabrik, dan botol yang dituang di meja makan adalah render ilustrasi. Foto 20 produk adalah foto kemasan polos yang diberi label ADFA Saos; perusahaan dan produknya rekaan.
+- Foto lain dari [Unsplash](https://unsplash.com/license) dan sudah disunting (dipotong, merek lain dihapus, logo ADFA ditambahkan di truk dan peti kemas): jalan tol oleh [@liliantruong2603](https://unsplash.com/photos/Na84uBf3UXM), truk oleh [@mavic101](https://unsplash.com/photos/LhgEKILDWTg), gudang oleh [@rebylulu](https://unsplash.com/photos/I-_wYj9yOzw), forklift dan peti kemas oleh [@solomen](https://unsplash.com/photos/tw_2KG48-vg), dalam peti kemas oleh [@elevatebeer](https://unsplash.com/photos/dI-aXC7DWpQ), dinding peti kemas oleh [@cameramandan83](https://unsplash.com/photos/_0McNFIL8h0), pelabuhan oleh [@harisillahi](https://unsplash.com/photos/9VmKFc_c748), kapal oleh [@ventiviews](https://unsplash.com/photos/FPKnAO-CF6M), masjid terapung Jeddah oleh [@i_alorabi](https://unsplash.com/photos/_ABfNIGGsZk), tepi laut Jeddah oleh [@asimalghamdi](https://unsplash.com/photos/635VLTHmmdI), hidangan oleh [@aizerd](https://unsplash.com/photos/2j17J8psiTw), serta dasar kemasan jar, kaleng, dan pouch oleh [@personal_graphic](https://unsplash.com/photos/RUqCyjDQZ-A), [@gabrecameron](https://unsplash.com/photos/xxgQJN6D4iY), dan [@latikasar](https://unsplash.com/photos/RBBvxvE04nM).
 
 ## Lisensi
 
