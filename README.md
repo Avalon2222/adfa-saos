@@ -143,4 +143,4 @@ Dibangun dengan Next.js 16, React 19, TypeScript, WebGL, dan CSS biasa, tanpa pu
 
 ## Lisensi
 
-[MIT](LICENSE)
+Hak cipta dilindungi, bukan open source. Lihat [LICENSE](LICENSE).
